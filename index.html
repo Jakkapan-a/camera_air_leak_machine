@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camera Air Leak Machine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; }
+    .panel { background: linear-gradient(180deg,#0b4da5,#031936); border: 2px solid #2196ff; box-shadow: inset 0 0 18px #3bd2ff, 0 0 12px #001b4d; }
+    .metal { background: linear-gradient(180deg,#d9efff,#7faee0 55%,#4777b7); }
+    .title-box { clip-path: polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%); }
+    .trapezoid { clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%); }
+    .tail { clip-path: polygon(0 0, 100% 0, 100% 100%, 40% 100%); }   /* ชิ้นท้าย: ซ้ายเฉียง \ ขวาตั้งตรง | */
+    .skew-tail { clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%); }  /* พาเนลขวา ขอบซ้ายเฉียง \ ประกบ title */
+    .skew-tail-l { clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); }   /* พาเนลซ้าย ขอบขวาเฉียง / ประกบ title (mirror) */
+    .hex { clip-path: polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%); }
+    .circle-step { background: radial-gradient(circle at 35% 25%,#3eeaff,#073f92 55%,#001736); border: 4px solid #42d9ff; box-shadow: inset 0 0 20px #000,0 0 10px #00cfff; }
+    .yellow-step { background: radial-gradient(circle at 35% 25%,#fff27a,#f2bd00 55%,#8f6500); border: 5px solid #ffe74d; box-shadow: inset 0 0 20px #703b00,0 0 14px #fff176; }
+    .value-box { background: linear-gradient(180deg,#083b86,#020b24); border: 2px solid #2bb9ff; box-shadow: inset 0 0 8px #3bbcff, 0 3px 0 #00132f; }
+    .tag { background: linear-gradient(180deg,#fff15a,#ffbf00); color:#07336d; clip-path: polygon(15% 0,85% 0,100% 50%,85% 100%,15% 100%,0 50%); }
+    .danger { background: radial-gradient(circle,#ffe0bd 0 36%,#f00 38% 42%,transparent 44%), linear-gradient(135deg, transparent 45%,#f00 47% 53%, transparent 55%); }
+  </style>
+</head>
+<body class="min-h-screen bg-[#020b1b] text-white overflow-hidden">
+  <main class="w-screen h-screen p-2 bg-[radial-gradient(circle_at_center,#083a75,#020813_70%)]">
+    <div class="relative w-full h-full panel rounded-2xl p-5 flex flex-col">
+      <header class="grid grid-cols-[280px_1fr_300px] gap-4 items-center mb-5">
+        <!-- LOGO AND TITLE -->
+        <!-- LOGO = ชิ้นหัวตัดเฉียงประกบซ้าย (ขอบขวาเฉียง / ) -->
+        <div class="relative h-20 self-center">
+          <!-- ชั้นขอบเหลือง -->
+          <div class="skew-tail-l absolute inset-0 bg-gradient-to-b from-yellow-300 via-yellow-500 to-yellow-600"></div>
+          <!-- ชั้นพื้นน้ำเงิน เว้นขอบให้เห็นเหลือง -->
+          <div class="skew-tail-l absolute inset-y-[3px] left-[3px] right-[3px] bg-gradient-to-b from-[#0b4da5] to-[#031936]"></div>
+          <!-- เนื้อหา -->
+          <div class="relative h-full flex items-center gap-3 pl-4 pr-8">
+            <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-white to-blue-500 flex items-center justify-center text-2xl shrink-0">◉</div>
+            <div class="leading-tight">
+              <div class="font-black text-sm">CAMERA AIR LEAK MACHINE</div>
+              <div class="text-cyan-200 text-xs tracking-widest">CONTROL SYSTEM</div>
+            </div>
+          </div>
+        </div>
+        <!-- MAIN TITLE: trapezoid -->
+        <div class="relative h-24 flex items-center justify-center drop-shadow-[0_0_20px_#0ff]">
+          <div class="trapezoid absolute inset-0 bg-gradient-to-b from-yellow-200 via-yellow-400 to-yellow-600"></div>
+          <div class="trapezoid absolute inset-x-[10px] inset-y-[5px] bg-gradient-to-b from-[#228cff] via-[#0044b5] to-[#001f6b]"></div>
+          <h1 class="relative text-4xl lg:text-5xl font-black tracking-[.08em] text-white drop-shadow-[0_2px_4px_rgba(0,0,0,.6)] whitespace-nowrap">CAMERA AIR LEAK MACHINE</h1>
+        </div>
+        <!-- DATE/USER = ชิ้นท้ายตัดเฉียงประกบขวา (ขอบซ้ายเฉียง \ ) -->
+        <div class="relative h-20 self-center">
+          <!-- ชั้นขอบเหลือง -->
+          <div class="skew-tail absolute inset-0 bg-gradient-to-b from-yellow-300 via-yellow-500 to-yellow-600"></div>
+          <!-- ชั้นพื้นน้ำเงิน เว้นขอบให้เห็นเหลือง -->
+          <div class="skew-tail absolute inset-y-[3px] left-[3px] right-[3px] bg-gradient-to-b from-[#0b4da5] to-[#031936]"></div>
+          <!-- เนื้อหา -->
+          <div class="relative h-full flex items-center justify-between pl-8 pr-4 gap-2">
+            <div class="text-xs leading-6 whitespace-nowrap">
+              <div>📅 <b id="curDate">15 MAY 2025</b></div>
+              <div>🕙 <b id="curTime">10:24:30</b></div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <div class="w-10 h-10 rounded-full bg-blue-200 text-blue-900 flex items-center justify-center text-xl">👤</div>
+              <div class="leading-tight"><b>ADMIN</b><br><span class="text-[10px]">Administrator</span></div>
+              <div class="text-cyan-300 text-xs">▼</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="grid grid-cols-[minmax(0,1fr)_250px] gap-5 flex-1 min-h-0">
+        <div class="min-w-0 flex flex-col">
+          <button class="hex mb-3 w-72 h-14 panel flex items-center px-8 gap-4 font-black text-lg border-yellow-400 border-2">
+            <span class="text-3xl">⚙</span> PARAMETER SETTING
+          </button>
+
+          <div class="metal rounded-2xl border-2 border-cyan-300 p-7 flex-1 min-h-0 shadow-[inset_0_0_25px_#dff6ff]">
+            <div class="flex items-center justify-between gap-2 pt-4">
+              <div class="text-center w-36">
+                <div class="w-32 h-32 mx-auto rounded-full yellow-step flex items-center justify-center text-5xl">🔫</div>
+              </div>
+              <div class="text-4xl text-yellow-300 drop-shadow-[0_0_8px_#ff0] shrink-0">➜</div>
+              <div class="relative"><div class="w-28 h-28 shrink-0 rounded-full circle-step flex items-center justify-center text-5xl">📷</div></div>
+              <div class="text-4xl text-yellow-300 drop-shadow-[0_0_8px_#ff0] shrink-0">➜</div>
+              <div class="relative"><div class="w-28 h-28 shrink-0 rounded-full circle-step flex items-center justify-center text-5xl">⏱</div></div>
+              <div class="text-4xl text-yellow-300 drop-shadow-[0_0_8px_#ff0] shrink-0">➜</div>
+              <div class="relative"><div class="w-28 h-28 shrink-0 rounded-full circle-step flex items-center justify-center text-5xl">▥</div><div class="danger absolute -top-28 left-8 w-20 h-20"></div></div>
+              <div class="text-4xl text-yellow-300 drop-shadow-[0_0_8px_#ff0] shrink-0">➜</div>
+              <div class="relative"><div class="w-28 h-28 shrink-0 rounded-full circle-step flex items-center justify-center text-5xl">▣</div><div class="danger absolute -top-28 left-8 w-20 h-20"></div></div>
+              <div class="text-4xl text-yellow-300 drop-shadow-[0_0_8px_#ff0] shrink-0">➜</div>
+              <div class="relative"><div class="w-28 h-28 shrink-0 rounded-full circle-step flex items-center justify-center text-5xl">▥</div><div class="danger absolute -top-28 left-8 w-20 h-20"></div></div>
+              <div class="text-4xl text-yellow-300 drop-shadow-[0_0_8px_#ff0] shrink-0">➜</div>
+              <div class="w-28 h-28 shrink-0 rounded-full yellow-step flex items-center justify-center text-5xl">〽</div>
+            </div>
+
+            <div class="grid grid-cols-7 gap-2 mt-4 text-[#001f4d] font-black text-sm">
+              <div class="flex gap-2"><span class="tag w-8 h-8 flex items-center justify-center text-xs">01</span><div><div>QR SCANNER</div><div class="text-xs">S/N READING</div></div></div>
+              <div class="flex gap-2"><span class="tag w-8 h-8 flex items-center justify-center text-xs">02</span><div><div>CAMERA</div><div class="text-xs">PUT ON THE JIG</div></div></div>
+              <div class="flex gap-2"><span class="tag w-8 h-8 flex items-center justify-center text-xs">03</span><div><div>CHECKING</div><div class="text-xs">MAIN AIR PRESSURE</div></div></div>
+              <div class="flex gap-2"><span class="tag w-8 h-8 flex items-center justify-center text-xs">04</span><div><div>CYLINDER DOWN</div><div class="text-xs">[ AIR PRESSURE ]</div></div></div>
+              <div class="flex gap-2"><span class="tag w-8 h-8 flex items-center justify-center text-xs">05</span><div><div>AIR LEAK TEST</div><div class="text-xs">[ CHECK ]</div></div></div>
+              <div class="flex gap-2"><span class="tag w-8 h-8 flex items-center justify-center text-xs">05</span><div><div>CYLINDER UP</div><div class="text-xs">[ AIR PRESSURE ]</div></div></div>
+              <div class="flex gap-2"><span class="tag w-8 h-8 flex items-center justify-center text-xs">07</span><div><div>JUDGEMENT</div><div class="text-xs"></div></div></div>
+            </div>
+
+            <div id="presetGrid" class="grid grid-cols-4 gap-10 max-w-[760px] mx-auto mt-8">
+              <div class="space-y-3 text-center" data-ch="0">
+                <div><div class="inline-block px-5 py-1 bg-[#03429a] text-yellow-300 rounded-t font-black text-sm">MAX (Bar)</div><input type="number" step="0.1" data-role="max" value="5.0" class="value-box rounded-md h-12 w-full text-center text-3xl font-black bg-transparent outline-none focus:ring-2 focus:ring-cyan-300" /></div>
+                <div><div class="inline-block px-5 py-1 bg-[#03429a] text-yellow-300 rounded-t font-black text-sm">MIN (Bar)</div><input type="number" step="0.1" data-role="min" value="4.0" class="value-box rounded-md h-12 w-full text-center text-3xl font-black bg-transparent outline-none focus:ring-2 focus:ring-cyan-300" /></div>
+                <div><div class="inline-block px-5 py-1 bg-[#03429a] text-yellow-300 rounded-t font-black text-sm">RESULT (Bar)</div><div data-role="result" class="value-box rounded-md h-12 flex items-center justify-center text-3xl font-black text-lime-400">4.5</div></div>
+              </div>
+              <div class="space-y-3 text-center" data-ch="1">
+                <div><div class="inline-block px-5 py-1 bg-[#03429a] text-yellow-300 rounded-t font-black text-sm">MAX (Bar)</div><input type="number" step="0.1" data-role="max" value="4.0" class="value-box rounded-md h-12 w-full text-center text-3xl font-black bg-transparent outline-none focus:ring-2 focus:ring-cyan-300" /></div>
+                <div><div class="inline-block px-5 py-1 bg-[#03429a] text-yellow-300 rounded-t font-black text-sm">MIN (Bar)</div><input type="number" step="0.1" data-role="min" value="3.0" class="value-box rounded-md h-12 w-full text-center text-3xl font-black bg-transparent outline-none focus:ring-2 focus:ring-cyan-300" /></div>
+                <div><div class="inline-block px-5 py-1 bg-[#03429a] text-yellow-300 rounded-t font-black text-sm">RESULT (Bar)</div><div data-role="result" class="value-box rounded-md h-12 flex items-center justify-center text-3xl font-black text-lime-400">3.5</div></div>
+              </div>
+              <div class="space-y-3 text-center" data-ch="2">
+                <div><div class="inline-block px-5 py-1 bg-[#03429a] text-yellow-300 rounded-t font-black text-sm">MAX (Bar)</div><input type="number" step="0.1" data-role="max" value="4.0" class="value-box rounded-md h-12 w-full text-center text-3xl font-black bg-transparent outline-none focus:ring-2 focus:ring-cyan-300" /></div>
+                <div><div class="inline-block px-5 py-1 bg-[#03429a] text-yellow-300 rounded-t font-black text-sm">MIN (Bar)</div><input type="number" step="0.1" data-role="min" value="3.8" class="value-box rounded-md h-12 w-full text-center text-3xl font-black bg-transparent outline-none focus:ring-2 focus:ring-cyan-300" /></div>
+                <div><div class="inline-block px-5 py-1 bg-[#03429a] text-yellow-300 rounded-t font-black text-sm">RESULT (Bar)</div><div data-role="result" class="value-box rounded-md h-12 flex items-center justify-center text-3xl font-black text-lime-400">3.9</div></div>
+              </div>
+              <div class="space-y-3 text-center" data-ch="3">
+                <div><div class="inline-block px-5 py-1 bg-[#03429a] text-yellow-300 rounded-t font-black text-sm">MAX (Bar)</div><input type="number" step="0.1" data-role="max" value="4.0" class="value-box rounded-md h-12 w-full text-center text-3xl font-black bg-transparent outline-none focus:ring-2 focus:ring-cyan-300" /></div>
+                <div><div class="inline-block px-5 py-1 bg-[#03429a] text-yellow-300 rounded-t font-black text-sm">MIN (Bar)</div><input type="number" step="0.1" data-role="min" value="3.0" class="value-box rounded-md h-12 w-full text-center text-3xl font-black bg-transparent outline-none focus:ring-2 focus:ring-cyan-300" /></div>
+                <div><div class="inline-block px-5 py-1 bg-[#03429a] text-yellow-300 rounded-t font-black text-sm">RESULT (Bar)</div><div data-role="result" class="value-box rounded-md h-12 flex items-center justify-center text-3xl font-black text-lime-400">3.5</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel rounded-2xl p-4 flex flex-col">
+          <div class="hex h-16 w-full bg-gradient-to-b from-[#176cff] to-[#002b7c] border-2 border-cyan-300 flex items-center justify-center text-yellow-300 font-black text-xs mb-5">MACHINE INFORMATION</div>
+          <label class="text-sm font-black">EMP.ID :</label>
+          <input type="text" value="1" class="value-box rounded-md h-10 mt-2 mb-5 w-full px-4 text-xl bg-transparent outline-none focus:ring-2 focus:ring-cyan-300" />
+          <label class="text-sm font-black">MODEL :</label>
+          <input type="text" value="1" class="value-box rounded-md h-10 mt-2 mb-5 w-full px-4 text-xl bg-transparent outline-none focus:ring-2 focus:ring-cyan-300" />
+          <label class="text-sm font-black">MES SYSTEM :</label>
+          <div id="mesToggle" class="flex items-center gap-3 mt-3 mb-7">
+            <button type="button" data-mes="on" class="mes-btn px-6 py-2 rounded-full font-black cursor-pointer transition">ON</button>
+            <button type="button" data-mes="off" class="mes-btn px-4 py-2 rounded-full font-black cursor-pointer transition">OFF</button>
+          </div>
+          <label class="text-sm font-black">INSPECTION ITEMS :</label>
+          <div class="value-box rounded-lg flex-1 min-h-0 mt-3"></div>
+        </aside>
+      </section>
+
+      <footer class="grid grid-cols-[200px_240px_1fr] gap-5 mt-4 items-center">
+        <button class="h-20 rounded-xl bg-gradient-to-b from-yellow-200 to-yellow-500 text-white text-3xl font-black border-4 border-yellow-300 shadow-[0_0_15px_#ffd000]">↻ RESET</button>
+        <div class="panel rounded-lg h-20 flex flex-col justify-center px-7 text-2xl font-black">STATUS : <span class="text-lime-400">READY</span></div>
+        <div class="panel rounded-full h-16 px-8 flex items-center gap-8">
+          <div class="flex-1 h-8 rounded-full bg-[#06255c] overflow-hidden border border-blue-700">
+            <div class="h-full w-[53%] bg-gradient-to-r from-yellow-400 to-yellow-300 rounded-full"></div>
+          </div>
+          <div class="text-3xl font-black">53%</div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    customElements.define('arrow-el', class extends HTMLElement { connectedCallback(){ this.innerHTML='<div class="text-4xl text-yellow-300 drop-shadow-[0_0_8px_#ff0] shrink-0">➜</div>'; }});
+
+    // นาฬิกา/วันที่ ปัจจุบัน อัพเดททุกวินาที
+    (function(){
+      const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+      const dateEl = document.getElementById('curDate');
+      const timeEl = document.getElementById('curTime');
+      const p2 = n => String(n).padStart(2, '0');
+      function tick(){
+        const d = new Date();
+        dateEl.textContent = `${p2(d.getDate())} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+        timeEl.textContent = `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`;
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    // MES SYSTEM ON/OFF toggle
+    (function(){
+      const ACTIVE = ['bg-gradient-to-r','from-yellow-300','to-yellow-500','text-blue-900'];
+      const INACTIVE = ['bg-[#09235a]','text-white'];
+      const toggle = document.getElementById('mesToggle');
+      const buttons = toggle.querySelectorAll('.mes-btn');
+      function setState(state){
+        buttons.forEach(btn => {
+          const isActive = btn.dataset.mes === state;
+          btn.classList.remove(...ACTIVE, ...INACTIVE);
+          btn.classList.add(...(isActive ? ACTIVE : INACTIVE));
+        });
+        toggle.dataset.state = state;
+      }
+      buttons.forEach(btn => btn.addEventListener('click', () => {
+        setState(btn.dataset.mes);
+        localStorage.setItem('mesState', btn.dataset.mes);
+      }));
+      setState(localStorage.getItem('mesState') || 'on'); // โหลดค่าที่บันทึกไว้ หรือค่าเริ่มต้น
+    })();
+
+    // MAX/MIN preset settings — เก็บค่าใน localStorage และเช็ค RESULT อยู่ในช่วงไหม
+    (function(){
+      const saved = JSON.parse(localStorage.getItem('presets') || '{}');
+      document.querySelectorAll('#presetGrid [data-ch]').forEach(col => {
+        const ch = col.dataset.ch;
+        const maxIn = col.querySelector('[data-role="max"]');
+        const minIn = col.querySelector('[data-role="min"]');
+        const result = col.querySelector('[data-role="result"]');
+
+        if (saved[ch]) {
+          if (saved[ch].max != null) maxIn.value = saved[ch].max;
+          if (saved[ch].min != null) minIn.value = saved[ch].min;
+        }
+
+        function evaluate(){
+          const max = parseFloat(maxIn.value);
+          const min = parseFloat(minIn.value);
+          const val = parseFloat(result.textContent);
+          if (isNaN(val) || isNaN(max) || isNaN(min)) return;
+          const ok = val >= min && val <= max;
+          result.classList.toggle('text-lime-400', ok);
+          result.classList.toggle('text-red-500', !ok);
+        }
+
+        function save(){
+          saved[ch] = { max: maxIn.value, min: minIn.value };
+          localStorage.setItem('presets', JSON.stringify(saved));
+          evaluate();
+        }
+
+        [maxIn, minIn].forEach(inp => inp.addEventListener('input', save));
+        evaluate();
+      });
+    })();
+  </script>
+</body>
+</html>
